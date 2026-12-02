@@ -8,6 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
     <link rel="stylesheet" href="css/style.css">
     <title>T O T E | O R G A N I Z A T I O N</title>
+    <link rel="icon" type="image/png" href="favicon/favicon.ico">
 </head>
 
 <body>
@@ -21,7 +22,8 @@
     </div>
 
     <main>
-        <div class="tote tote-container-1">
+        <!-- Skeleton idea for loading -->
+        <!-- <div class="tote tote-container-1">
             <h2>Kitchen #1</h2>
             <ul class="kitchen-1-list">
                 <button class="list-btn ">
@@ -35,7 +37,7 @@
                     </li>
                 </button>
             </ul>
-        </div>
+        </div> -->
 
         <div class="tote tote-container-1">
             <h2>Kitchen #1</h2>
@@ -98,6 +100,61 @@
     </footer>
 
     <button id="logout-btn">Logout</button>
+
+    <!-- add effect when the user is holding down the button -->
+    <button id="add-item-btn" class="add-item-btn">+</button>
+
+
+    <!-- modal when displayed -->
+    <div id="add-item-modal" class="modal hide">
+        <h2>Add an item</h2>
+
+        <div class="add-item-modal-body">
+            <form id="add-item-form">
+                <div class="add-item-name-container">
+                    <!-- <label for="add-item-name"></label> -->
+                    <input type="text" id="add-item-name" placeholder="Item Name" required>
+                </div>
+
+                <div class="add-item-select-tote-container">
+                    <!-- <label for="add-item-tote">Select a tote</label> -->
+                    <select id="add-item-tote" required>
+                        <option value="" disabled selected>Which tote?</option>
+                        <option value="kitchen #1">Kitchen #1</option>
+                        <option value="kitchen #2">Kitchen #2</option>
+                        <option value="kitchen #3">Kitchen #3</option>
+                        <option value="kitchen #4">Kitchen #4</option>
+                        <option value="kitchen #5">Kitchen #5</option>
+                        <option value="kitchen #6">Kitchen #6</option>
+                        <option value="kitchen #7">Kitchen #7</option>
+                        <option value="miscellaneous #1">Miscellaneous #1</option>
+                        <option value="miscellaneous #2">Miscellaneous #2</option>
+                    </select>
+                </div>
+
+                <!-- change to have a button on the left with gt and a button on the right lt -->
+                <div class="add-item-quantity-container">
+                    <!-- <label for="add-item-quantity">How many?</label> -->
+                    <input type="number" id="add-item-quantity" min="1" value="1" placeholder="Quantity" required>
+                </div>
+
+                <div class="add-item-btns">
+                    <button type="submit" id="submit-add-item-btn">Add item</button>
+                    <button type="button" id="close-add-item-modal-btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+
+
+
+
+
+
+
+    </div>
+
+
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase.js" defer></script>

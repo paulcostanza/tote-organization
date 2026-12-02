@@ -20,6 +20,7 @@
 - add arrow buttons to jump from tote to tote
     - only on screen when user is not searching
 - Do I need a log out button if I create all of the accounts?
+- Make add button a blue that matches the modal background with opacity, bluring everything behind it.
 
 ## Bugs
 - Too many words in title will push number down and out of the row, and will affect the next line's quantity. You can still tell what it is, but it looks bad. However, if the word gets pushed down so the title takes up two lines then the number looks good (wtf)
@@ -28,7 +29,10 @@
 - Node.js + express + SQLite
 
 ## Add and subtract quantity
-- make list items clickable - done
+- make list items clickable (update)
+    - edit quantity. If zero then the item should not appear anymore (the app does not delete items)
 - add a way to show each item in console when clicked - done
-- popup a modal asking to add/sub from list
+- popup a modal asking to add to list (create)
+    - user writes name
+    - dropdown for which tote
     - cancel / save btn

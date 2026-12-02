@@ -79,7 +79,7 @@ li>span:nth-of-type(even) {
     display: none;
 }
 
-/* remove all default btn settings */
+/* remove all default btn settings with all, then manually add what I want */
 .list-btn {
     all: unset;
     display: block;
@@ -162,4 +162,103 @@ img {
 #login-error {
     color: red;
     text-align: center;
+}
+
+/************ F L O A T I N G | B U T T O N ************/
+
+.add-item-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    border: none;
+    border-radius: 50%;
+    background-color: #2563eb;
+    color: white;
+    font-size: 36px;
+    cursor: pointer;
+}
+
+/************* A D D | I T E M | M O D A L *************/
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(10, 180, 134, 0.2);
+    width: 90%;
+    height: fit-content;
+    margin: auto;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    padding-bottom: 20px;
+    max-width: 500px;
+}
+
+.add-item-modal-body {
+    max-width: 400px;
+    gap: 20px;
+}
+
+#add-item-form {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#add-item-form input,
+#add-item-form select {
+    padding: 10px;
+    font-size: 16px;
+}
+
+#add-item-form button {
+    padding: 10px;
+    cursor: pointer;
+}
+
+.hide {
+    display: none !important;
+}
+
+.add-item-modal-body {
+    width: 80%;
+    margin: auto;
+}
+
+.add-item-name-container,
+.add-item-select-tote-container,
+.add-item-quantity-container {
+    display: flex;
+    justify-content: space-between;
+}
+
+select {
+    width: 100%;
+}
+
+.add-item-btns {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: auto;
+}
+
+#submit-add-item-btn,
+#close-add-item-modal-btn {
+    all: unset;
+    cursor: pointer;
+    text-align: center;
+    color: white;
+    font-size: 1.5em;
+    border-radius: 10px;
+}
+
+#submit-add-item-btn {
+    background-color: rgb(10, 180, 134);
+    margin-bottom: 5px;
+}
+
+#close-add-item-modal-btn {
+    background-color: rgb(244, 63, 94);
 }

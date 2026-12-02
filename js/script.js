@@ -154,3 +154,16 @@ searchInput.addEventListener("input", (e) => {
     footer.classList.toggle('hide', mainHasVisibleDiv)
 })
 
+const addItemBtn = document.getElementById('add-item-btn')
+const addItemModal = document.getElementById('add-item-modal')
+const closeModalBtn = document.getElementById('close-add-item-modal-btn')
+
+// open modal
+addItemBtn.addEventListener('click', () => {
+    addItemModal.classList.remove('hide')
+})
+
+// close modal
+closeModalBtn.addEventListener('click', () => {
+    addItemModal.classList.add('hide')
+})
