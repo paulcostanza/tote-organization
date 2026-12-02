@@ -1,7 +1,15 @@
-// grab that database
-const SUPABASE_URL = 'https://uotvpwnsjftnslmawnck.supabase.co'
-const SUPABASE_ANON_KEY = 'sb_publishable_khMgFT3HLofq37mqebM5ww_UjYhVu3Y'
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+// main CRUD operations and logging out
+// check if user is authenticated
+async function initializeApp() {
+    const authenticated = await checkSession()
+
+    if (!authenticated) return
+
+    await getItems()
+}
+
+initializeApp()
+document.getElementById('logout-btn').addEventListener('click', logout)
 
 // the unordered lists
 const kitchenOneList = document.querySelector('.kitchen-1-list')
@@ -45,19 +53,22 @@ async function getItems() {
     items = data.map(item => {
         const btn = document.createElement('button')
         const list = document.createElement('li')
-        const span = document.createElement('span')
+        const spanLeft = document.createElement('span')
+        const spanRight = document.createElement('span')
 
         btn.classList.add('list-btn')
 
         const itemName = item.item
         const quantity = item.quantity
-        list.textContent = itemName
-        span.textContent = quantity
+        // list.textContent = itemName
+        spanLeft.textContent = itemName
+        spanRight.textContent = quantity
 
         btn.dataset.name = itemName
         btn.dataset.quantity = quantity
 
-        list.appendChild(span)
+        list.appendChild(spanLeft)
+        list.appendChild(spanRight)
         btn.appendChild(list)
 
         switch (item.tote) {
@@ -94,6 +105,7 @@ async function getItems() {
 
         return { name: itemName, element: list }
     })
+
     const btns = document.querySelectorAll('.list-btn')
 
     btns.forEach(btn => {
@@ -102,13 +114,11 @@ async function getItems() {
             const name = clickedBtn.dataset.name
             const qty = clickedBtn.dataset.quantity
 
-            console.log("Raw Button Dataset:", clickedBtn.dataset)
+            // console.log("Raw Button Dataset:", clickedBtn.dataset)
             console.log(`Clicked Item: ${name} | Quantity: ${qty}`)
         })
     })
 }
-
-getItems()
 
 searchInput.addEventListener("input", (e) => {
     const value = e.target.value.toLowerCase() // whatever the user types into the search bar

@@ -19,6 +19,7 @@
 - how do web developers test everything with different web browsers before pushing?
 - add arrow buttons to jump from tote to tote
     - only on screen when user is not searching
+- Do I need a log out button if I create all of the accounts?
 
 ## Bugs
 - Too many words in title will push number down and out of the row, and will affect the next line's quantity. You can still tell what it is, but it looks bad. However, if the word gets pushed down so the title takes up two lines then the number looks good (wtf)
