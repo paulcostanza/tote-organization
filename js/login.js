@@ -11,6 +11,6 @@ loginForm.addEventListener('submit', async (event) => {
     if (isSuccess) {
         window.location.href = 'index.html'
     } else {
-        document.getElementById('login-error').textContent = `Foo, that\'s an invalid email and/or password. Try again.`
+        document.getElementById('login-error').textContent = `Foo, that\'s an invalid email and/or password. Try again. Please don't hack me bro!`
     }
 })

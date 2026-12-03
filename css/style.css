@@ -139,13 +139,8 @@ img {
 /********************** L O G I N **********************/
 
 .login-form {
-    background-color: #ffffff;
-    padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    width: 100%;
-    max-width: 350px;
-    /* margin: auto; */
+    max-width: 400px;
+    margin: auto;
 }
 
 .login-form h2 {
@@ -154,19 +149,45 @@ img {
     color: #333333;
 }
 
-/* .input-group {
+#login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.input-group {
+    display: flex;
+    justify-content: space-between;
+}
+
+.login-btn-container {
     width: 100%;
     margin: auto;
-} */
+}
 
 .login-btn {
+    all: unset;
+    cursor: pointer;
+    text-align: center;
+    color: white;
+    font-size: 1.5em;
+    border-radius: 10px;
     margin: auto;
     width: 100%;
+    background-color: rgb(10, 180, 134);
 }
 
 #login-error {
     color: red;
     text-align: center;
+}
+
+.login-footer-text {
+    position: fixed;
+    bottom: 0;
+    width: 131px;
+    left: calc(50% - 65.5px);
+    text-align: left;
 }
 
 /************ F L O A T I N G | B U T T O N ************/
