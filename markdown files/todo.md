@@ -36,3 +36,15 @@
     - user writes name
     - dropdown for which tote
     - cancel / save btn
+
+## To fix
+- the plus sign is not center when in mobile on brave, what could cause this?
+- fix login so that it looks good on mobile
+    - I should have the same standards for modal's and the login pop up
+- when modal is up search items covers it, oops!
+
+
+## Down the road
+- user can add tote
+- add images to items
+- search by image?

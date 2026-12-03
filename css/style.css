@@ -145,7 +145,7 @@ img {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     width: 100%;
     max-width: 350px;
-    margin: auto;
+    /* margin: auto; */
 }
 
 .login-form h2 {
@@ -153,6 +153,11 @@ img {
     margin-bottom: 20px;
     color: #333333;
 }
+
+/* .input-group {
+    width: 100%;
+    margin: auto;
+} */
 
 .login-btn {
     margin: auto;
@@ -174,7 +179,8 @@ img {
     height: 60px;
     border: none;
     border-radius: 50%;
-    background-color: #2563eb;
+    background-color: rgba(14, 165, 233, 0.5);
+    backdrop-filter: blur(5px);
     color: white;
     font-size: 36px;
     cursor: pointer;
@@ -193,6 +199,8 @@ img {
     backdrop-filter: blur(5px);
     padding-bottom: 20px;
     max-width: 500px;
+    z-index: 101;
+    /* why is the other z-index 100? Who the hell knows lol */
 }
 
 .add-item-modal-body {
@@ -261,4 +269,8 @@ select {
 
 #close-add-item-modal-btn {
     background-color: rgb(244, 63, 94);
+}
+
+#input-group {
+    width: 100%;
 }

@@ -15,20 +15,24 @@
     <main>
         <div class="login-form">
             <h2>Tote Organization Login</h2>
-            <form id="login-form" action="#">
-                <div class="input-group">
-                    <label for="email"></label>
-                    <input type="email" id="email" placeholder="Enter your email" required>
-                </div>
 
-                <div class="input-group">
-                    <label for="password"></label>
-                    <input type="password" id="password" placeholder="Enter your password" required>
-                </div>
+            <div>
+                <form id="login-form" action="#">
+                    <div class="input-group">
+                        <!-- <label for="email"></label> -->
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
 
-                <button type="submit" class="login-btn">Log In</button>
-                <p id="login-error"></p>
-            </form>
+                    <div class="input-group">
+                        <!-- <label for="password"></label> -->
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+
+                    <button type="submit" class="login-btn">Log In</button>
+                    <p id="login-error"></p>
+                </form>
+            </div>
+
         </div>
 
         <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
