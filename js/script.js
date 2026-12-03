@@ -11,6 +11,12 @@ async function initializeApp() {
 initializeApp()
 document.getElementById('logout-btn').addEventListener('click', logout)
 
+// modal for adding items
+const addItemBtn = document.getElementById('add-item-btn')
+const addItemModal = document.getElementById('add-item-modal')
+const closeModalBtn = document.getElementById('close-add-item-modal-btn')
+const addItemForm = document.getElementById('add-item-form')
+
 // the unordered lists
 const kitchenOneList = document.querySelector('.kitchen-1-list')
 const kitchenTwoList = document.querySelector('.kitchen-2-list')
@@ -154,10 +160,6 @@ searchInput.addEventListener("input", (e) => {
     footer.classList.toggle('hide', mainHasVisibleDiv)
 })
 
-const addItemBtn = document.getElementById('add-item-btn')
-const addItemModal = document.getElementById('add-item-modal')
-const closeModalBtn = document.getElementById('close-add-item-modal-btn')
-
 // open modal
 addItemBtn.addEventListener('click', () => {
     addItemModal.classList.remove('hide')
@@ -166,4 +168,35 @@ addItemBtn.addEventListener('click', () => {
 // close modal
 closeModalBtn.addEventListener('click', () => {
     addItemModal.classList.add('hide')
+})
+
+// add item from modal
+addItemForm.addEventListener('submit', async (e) => {
+    e.preventDefault()
+
+    const item = document.getElementById('add-item-name').value.trim()
+    const tote = document.getElementById('add-item-tote').value
+    const quantity = Number(document.getElementById('add-item-quantity').value)
+
+    const { error } = await supabaseClient
+        .from('items')
+        .insert({
+            item: item,
+            tote: tote,
+            quantity: quantity
+        })
+
+    if (error) {
+        console.error('Error adding item, here is the error: \n', error)
+        alert('Could not add item, backend is fu¢ked up!')
+        return
+    }
+
+    console.log('Item successfully added foo!')
+    alert(`${quantity} ${item}(s) successfully added to ${tote}!`)
+
+    addItemForm.reset()
+    addItemModal.classList.add('hide')
+
+    window.location.reload()
 })

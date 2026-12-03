@@ -13,12 +13,19 @@
 - add arrow buttons to jump from tote to tote, do I need this?
     - only on screen when user is not searching
 - Do I need a log out button if I create all of the accounts?
+- Add QR code to access site
+- Add toast
+    - adding item
+    - removing item
+    - updating item
+    - error for CRUD
 
 ## Bugs
 - Too many words in title will push number down and out of the row, and will affect the next line's quantity. You can still tell what it is, but it looks bad. However, if the word gets pushed down so the title takes up two lines then the number looks good (wtf)
 - Styling/CSS
     - the plus sign is not center when in mobile on brave, what could cause this?
     - need to make styling dynamic in JS to prevent border-radius issues -> look at last list item in a div section
+    - the login looks smooshed when the screen is small (so close!)
 
 ## Add and subtract quantity
 - make list items clickable (update)
