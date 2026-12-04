@@ -1,4 +1,4 @@
-// main CRUD operations and logging out
+// script.js: main CRUD operations & logging out
 // check if user is authenticated
 async function initializeApp() {
     const authenticated = await checkSession()
@@ -16,6 +16,11 @@ const addItemBtn = document.getElementById('add-item-btn')
 const addItemModal = document.getElementById('add-item-modal')
 const closeModalBtn = document.getElementById('close-add-item-modal-btn')
 const addItemForm = document.getElementById('add-item-form')
+
+// modal for updating item quantity
+const updateItemModal = document.getElementById('update-item-modal')
+const closeUpdateModalBtn = document.getElementById('close-update-item-modal-btn')
+const updateItemQuantityContainer = document.querySelector('.update-item-quantity-container')
 
 // the unordered lists
 const kitchenOneList = document.querySelector('.kitchen-1-list')
@@ -66,7 +71,6 @@ async function getItems() {
 
         const itemName = item.item
         const quantity = item.quantity
-        // list.textContent = itemName
         spanLeft.textContent = itemName
         spanRight.textContent = quantity
 
@@ -120,8 +124,28 @@ async function getItems() {
             const name = clickedBtn.dataset.name
             const qty = clickedBtn.dataset.quantity
 
-            // console.log("Raw Button Dataset:", clickedBtn.dataset)
-            console.log(`Clicked Item: ${name} | Quantity: ${qty}`)
+            updateItemModal.classList.remove('hide')
+
+            // generate h2 to place name of item as h2 text content
+            const h2 = document.createElement('h2')
+            h2.textContent = `Update ${name}'s quantity`
+            updateItemModal.prepend(h2) // .prepend(x) appends x as first child
+
+            // generate input to place quantity of item as input value
+            const input = document.createElement('input')
+            input.setAttribute('type', 'number')
+            input.setAttribute('id', 'update-item-quantity')
+            input.setAttribute('min', '1')
+            input.setAttribute('placeholder', 'Quantity')
+            input.setAttribute('required', '')
+            input.setAttribute('value', `${qty}`)
+            updateItemQuantityContainer.appendChild(input)
+
+            closeUpdateModalBtn.addEventListener('click', () => {
+                h2.remove()
+                input.remove()
+                updateItemModal.classList.add('hide')
+            })
         })
     })
 }
@@ -160,12 +184,12 @@ searchInput.addEventListener("input", (e) => {
     footer.classList.toggle('hide', mainHasVisibleDiv)
 })
 
-// open modal
+// open add modal
 addItemBtn.addEventListener('click', () => {
     addItemModal.classList.remove('hide')
 })
 
-// close modal
+// close add modal
 closeModalBtn.addEventListener('click', () => {
     addItemModal.classList.add('hide')
 })
@@ -199,4 +223,26 @@ addItemForm.addEventListener('submit', async (e) => {
     addItemModal.classList.add('hide')
 
     window.location.reload()
+})
+
+// update item from modal
+updateItemModal.addEventListener('submit', async (e) => {
+    e.preventDefault()
+
+    const item = document.getElementById('update')
+    const quantity = Number(document.getElementById('update-item-quantity').value)
+
+    // if the user trys to submit less than 0 or the same number logic
+
+    // supabase update
+    const error = false
+
+    if (error) {
+        console.error('Error updating item, here is the error: \n', error)
+        alert('Could not add item, backend is fu¢ked up!')
+        return
+    }
+
+    console.log('Item successfully updated foo!')
+    // alert(`You now have ${quantity} ${item}(s) in the ${tote} tote!`)
 })

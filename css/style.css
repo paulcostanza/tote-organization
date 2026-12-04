@@ -266,7 +266,8 @@ select {
     width: 100%;
 }
 
-.add-item-btns {
+.add-item-btns,
+.update-item-btns {
     display: flex;
     flex-direction: column;
     width: 100%;
@@ -274,7 +275,9 @@ select {
 }
 
 #submit-add-item-btn,
-#close-add-item-modal-btn {
+#submit-update-item-btn,
+#close-add-item-modal-btn,
+#close-update-item-modal-btn {
     all: unset;
     cursor: pointer;
     text-align: center;
@@ -283,12 +286,14 @@ select {
     border-radius: 10px;
 }
 
-#submit-add-item-btn {
+#submit-add-item-btn,
+#submit-update-item-btn {
     background-color: rgb(10, 180, 134);
     margin-bottom: 5px;
 }
 
-#close-add-item-modal-btn {
+#close-add-item-modal-btn,
+#close-update-item-modal-btn {
     background-color: rgb(244, 63, 94);
 }
 
