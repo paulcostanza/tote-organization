@@ -70,11 +70,13 @@ async function getItems() {
         btn.classList.add('list-btn')
 
         const itemName = item.item
+        const tote = item.tote
         const quantity = item.quantity
         spanLeft.textContent = itemName
         spanRight.textContent = quantity
 
         btn.dataset.name = itemName
+        btn.dataset.tote = tote
         btn.dataset.quantity = quantity
 
         list.appendChild(spanLeft)
@@ -121,25 +123,70 @@ async function getItems() {
     btns.forEach(btn => {
         btn.addEventListener('click', (e) => {
             const clickedBtn = e.currentTarget
-            const name = clickedBtn.dataset.name
+            const item = clickedBtn.dataset.name
+            const tote = clickedBtn.dataset.tote
             const qty = clickedBtn.dataset.quantity
 
             updateItemModal.classList.remove('hide')
 
             // generate h2 to place name of item as h2 text content
             const h2 = document.createElement('h2')
-            h2.textContent = `Update ${name}'s quantity`
+            h2.textContent = `Update ${item}'s quantity`
             updateItemModal.prepend(h2) // .prepend(x) appends x as first child
 
             // generate input to place quantity of item as input value
             const input = document.createElement('input')
             input.setAttribute('type', 'number')
             input.setAttribute('id', 'update-item-quantity')
-            input.setAttribute('min', '1')
+            input.setAttribute('min', '0')
             input.setAttribute('placeholder', 'Quantity')
             input.setAttribute('required', '')
             input.setAttribute('value', `${qty}`)
             updateItemQuantityContainer.appendChild(input)
+
+            // update item from modal
+            updateItemModal.addEventListener('submit', async (e) => {
+                e.preventDefault()
+
+                const updatedQty = Number(document.getElementById('update-item-quantity').value)
+
+                // need to add if the user trys to submit less than 0 or the same number logic
+
+                // supabase update
+                const { error } = await supabaseClient
+                    .from('items')
+                    .update({
+                        quantity: updatedQty,
+                        updated_at: new Date().toISOString()
+                    })
+                    .eq('item', item)
+                    .eq('tote', tote)
+
+                if (error) {
+                    console.error('Error updating item, here is the error: \n', error)
+                    alert('Could not add item, backend is fu¢ked up!')
+                    return
+                }
+
+                if (Number(qty) === 1 && updatedQty === 0) {
+                    alert(`You removed ${item} from ${tote}!`)
+                } else if (Number(qty) >= 1 && Number(qty) < updatedQty) {
+                    alert(`You now have ${updatedQty} ${item}s in ${tote}!`)
+                } else if (Number(qty) > 1 && updatedQty === 0) {
+                    alert(`You removed all of the ${item}s from ${tote}!`)
+                } else if (Number(qty) > 1 && updatedQty === 1) {
+                    alert(`You now have one ${item} in ${tote}!`)
+                } else {
+                    alert(`You now have ${updatedQty} ${item}(s) in ${tote}!`)
+                }
+
+                h2.remove()
+                input.remove()
+                updateItemModal.classList.add('hide')
+
+                window.location.reload()
+                // kitchen #1 -> small cutting boards -> 2
+            })
 
             closeUpdateModalBtn.addEventListener('click', () => {
                 h2.remove()
@@ -223,26 +270,4 @@ addItemForm.addEventListener('submit', async (e) => {
     addItemModal.classList.add('hide')
 
     window.location.reload()
-})
-
-// update item from modal
-updateItemModal.addEventListener('submit', async (e) => {
-    e.preventDefault()
-
-    const item = document.getElementById('update')
-    const quantity = Number(document.getElementById('update-item-quantity').value)
-
-    // if the user trys to submit less than 0 or the same number logic
-
-    // supabase update
-    const error = false
-
-    if (error) {
-        console.error('Error updating item, here is the error: \n', error)
-        alert('Could not add item, backend is fu¢ked up!')
-        return
-    }
-
-    console.log('Item successfully updated foo!')
-    // alert(`You now have ${quantity} ${item}(s) in the ${tote} tote!`)
 })

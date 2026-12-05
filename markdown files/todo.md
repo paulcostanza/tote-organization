@@ -19,6 +19,9 @@
     - removing item
     - updating item
     - error for CRUD
+- remove item from UI when total is turned to 0
+- sort the tote items alphabetically
+- add loading spinner
 
 ## Bugs
 - Too many words in title will push number down and out of the row, and will affect the next line's quantity. You can still tell what it is, but it looks bad. However, if the word gets pushed down so the title takes up two lines then the number looks good (wtf)
