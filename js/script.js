@@ -22,6 +22,28 @@ const updateItemModal = document.getElementById('update-item-modal')
 const closeUpdateModalBtn = document.getElementById('close-update-item-modal-btn')
 const updateItemQuantityContainer = document.querySelector('.update-item-quantity-container')
 
+// buttons for updating item quantity
+const lessThanBtn = document.getElementById('less-than')
+const greaterThanBtn = document.getElementById('greater-than')
+let currentQuantity = document.getElementById('current-quantity')
+let currentQuantityValue = currentQuantity.textContent
+
+
+lessThanBtn.addEventListener('click', () => {
+    if (currentQuantityValue === "0" || currentQuantityValue === 0) {
+        console.log("Nope!")
+        // gray out less than sign here
+    } else {
+        currentQuantityValue = Number(currentQuantityValue) - 1
+        currentQuantity.textContent = String(currentQuantityValue)
+    }
+})
+
+greaterThanBtn.addEventListener('click', () => {
+    currentQuantityValue = Number(currentQuantityValue) + 1
+    currentQuantity.textContent = String(currentQuantityValue)
+})
+
 // the unordered lists
 const kitchenOneList = document.querySelector('.kitchen-1-list')
 const kitchenTwoList = document.querySelector('.kitchen-2-list')
@@ -247,7 +269,7 @@ addItemForm.addEventListener('submit', async (e) => {
 
     const item = document.getElementById('add-item-name').value.trim()
     const tote = document.getElementById('add-item-tote').value
-    const quantity = Number(document.getElementById('add-item-quantity').value)
+    const quantity = Number(document.getElementById('current-quantity').textContent)
 
     const { error } = await supabaseClient
         .from('items')

@@ -300,3 +300,68 @@ select {
 #input-group {
     width: 100%;
 }
+
+/************** N U M B E R | P I C K E R **************/
+
+.number-picker-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+    width: 100%;
+}
+
+.number-picker {
+    height: 40px;
+    width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5em;
+    background-color: white;
+}
+
+.current-quantity {
+    height: 75px;
+    width: 75px;
+    font-size: 2em;
+    border: #422800 1px solid;
+    border-radius: 50%;
+    box-shadow: #422800 0 4px 0 0;
+}
+
+.less-than,
+.greater-than {
+    all: unset;
+    cursor: pointer;
+    background-color: white;
+    border: 1px solid #422800;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 18px;
+    touch-action: manipulation;
+}
+
+.less-than {
+    box-shadow: #422800 4px 4px 0 0;
+}
+
+.greater-than {
+    box-shadow: #422800 -4px 4px 0 0;
+}
+
+.less-than:active {
+    box-shadow: #422800 2px 2px 0 0;
+    transform: translate(2px, 2px);
+}
+
+.greater-than:active {
+    box-shadow: #422800 -2px 2px 0 0;
+    transform: translate(-2px, 2px);
+}
+
+.less-than:hover,
+.greater-than:hover {
+    background-color: #fff;
+}

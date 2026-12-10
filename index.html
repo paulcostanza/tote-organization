@@ -115,11 +115,6 @@
                     <input type="text" id="add-item-name" placeholder="Item Name" required>
                 </div>
 
-                <!-- change to have a button on the left with gt and a button on the right lt -->
-                <div class="add-item-quantity-container">
-                    <input type="number" id="add-item-quantity" min="0" value="" placeholder="Quantity" required>
-                </div>
-
                 <div class="add-item-select-tote-container">
                     <!-- <label for="add-item-tote">Select a tote</label> -->
                     <select id="add-item-tote" required>
@@ -134,6 +129,21 @@
                         <option value="miscellaneous #1">Miscellaneous #1</option>
                         <option value="miscellaneous #2">Miscellaneous #2</option>
                     </select>
+                </div>
+
+                <!-- change to have a button on the left with gt and a button on the right lt -->
+                <div class="add-item-quantity-container">
+                    <div class="number-picker-container">
+                        <button type="button" id="less-than" class="less-than number-picker">
+                            <div class="number-picker">&lt;</div>
+                        </button>
+
+                        <div id="current-quantity" class="number-picker current-quantity">1</div>
+
+                        <button type="button" id="greater-than" class="greater-than">
+                            <div class="number-picker">&gt;</div>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="add-item-btns">
