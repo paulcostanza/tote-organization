@@ -309,6 +309,7 @@ select {
     align-items: center;
     justify-content: space-evenly;
     width: 100%;
+    touch-action: manipulation;
 }
 
 .number-picker {
@@ -341,6 +342,8 @@ select {
     font-weight: 600;
     font-size: 18px;
     touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
 }
 
 .less-than {

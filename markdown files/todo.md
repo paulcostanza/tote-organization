@@ -23,7 +23,7 @@
 - sort the tote items alphabetically
 - add loading spinner when submitting add an item or updating an item because it does take time
 - grey out less than arrow for quantity when value is zero
-- if user holds down less than/ greater than button for quantity it should keep adding
+- if user holds down less than/greater than button for quantity it should keep adding
 
 ## Bugs
 - Too many words in title will push number down and out of the row, and will affect the next line's quantity. You can still tell what it is, but it looks bad. However, if the word gets pushed down so the title takes up two lines then the number looks good (wtf)
@@ -32,6 +32,8 @@
     - need to make styling dynamic in JS to prevent border-radius issues -> look at last list item in a div section
     - the login looks smooshed when the screen is small (so close!)
 - in adding an item you can submit zero, fix it because you should not be able to do that
+- last updated is not working when adding an item
+- you can keep clicking outside the modal box and it will keep adding to current modal
 
 ## Add and subtract quantity
 - make list items clickable (update)

@@ -16,6 +16,7 @@ const addItemBtn = document.getElementById('add-item-btn')
 const addItemModal = document.getElementById('add-item-modal')
 const closeModalBtn = document.getElementById('close-add-item-modal-btn')
 const addItemForm = document.getElementById('add-item-form')
+let listBtns // for clickable items
 
 // modal for updating item quantity
 const updateItemModal = document.getElementById('update-item-modal')
@@ -105,36 +106,38 @@ async function getItems() {
         list.appendChild(spanRight)
         btn.appendChild(list)
 
-        switch (item.tote) {
-            case "kitchen #1":
-                kitchenOneList.appendChild(btn)
-                break
-            case "kitchen #2":
-                kitchenTwoList.appendChild(btn)
-                break
-            case "kitchen #3":
-                kitchenThreeList.appendChild(btn)
-                break
-            case "kitchen #4":
-                kitchenFourList.appendChild(btn)
-                break
-            case "kitchen #5":
-                kitchenFiveList.appendChild(btn)
-                break
-            case "kitchen #6":
-                kitchenSixList.appendChild(btn)
-                break
-            case "kitchen #7":
-                kitchenSevenList.appendChild(btn)
-                break
-            case "miscellaneous #1":
-                miscellaneousOneList.appendChild(btn)
-                break
-            case "miscellaneous #2":
-                miscellaneousTwoList.appendChild(btn)
-                break
-            default:
-                console.log('Uh... you should\'t be here!', item.tote)
+        if (quantity > 0) {
+            switch (item.tote) {
+                case "kitchen #1":
+                    kitchenOneList.appendChild(btn)
+                    break
+                case "kitchen #2":
+                    kitchenTwoList.appendChild(btn)
+                    break
+                case "kitchen #3":
+                    kitchenThreeList.appendChild(btn)
+                    break
+                case "kitchen #4":
+                    kitchenFourList.appendChild(btn)
+                    break
+                case "kitchen #5":
+                    kitchenFiveList.appendChild(btn)
+                    break
+                case "kitchen #6":
+                    kitchenSixList.appendChild(btn)
+                    break
+                case "kitchen #7":
+                    kitchenSevenList.appendChild(btn)
+                    break
+                case "miscellaneous #1":
+                    miscellaneousOneList.appendChild(btn)
+                    break
+                case "miscellaneous #2":
+                    miscellaneousTwoList.appendChild(btn)
+                    break
+                default:
+                    console.log('Uh... you should\'t be here!', item.tote)
+            }
         }
 
         return { name: itemName, element: list }
@@ -151,11 +154,15 @@ async function getItems() {
 
             updateItemModal.classList.remove('hide')
 
+            listBtns = document.querySelectorAll('.list-btn')
+            listBtns.forEach(btn => btn.disabled = true)
+
             // generate h2 to place name of item as h2 text content
             const h2 = document.createElement('h2')
             h2.textContent = `Update ${item}'s quantity`
             updateItemModal.prepend(h2) // .prepend(x) appends x as first child
 
+            ////////////////////////////////////////////////////////////
             // generate input to place quantity of item as input value
             const input = document.createElement('input')
             input.setAttribute('type', 'number')
@@ -165,6 +172,7 @@ async function getItems() {
             input.setAttribute('required', '')
             input.setAttribute('value', `${qty}`)
             updateItemQuantityContainer.appendChild(input)
+            /////////////////////////////////////////////////////////////
 
             // update item from modal
             updateItemModal.addEventListener('submit', async (e) => {
@@ -198,6 +206,8 @@ async function getItems() {
                     alert(`You removed all of the ${item}s from ${tote}!`)
                 } else if (Number(qty) > 1 && updatedQty === 1) {
                     alert(`You now have one ${item} in ${tote}!`)
+                } else if (Number(qty) >= 1 && Number(qty) > updatedQty) {
+                    alert(`You now have ${updatedQty} ${item}s in ${tote}!`)
                 } else {
                     alert(`You now have ${updatedQty} ${item}(s) in ${tote}!`)
                 }
@@ -207,13 +217,14 @@ async function getItems() {
                 updateItemModal.classList.add('hide')
 
                 window.location.reload()
-                // kitchen #1 -> small cutting boards -> 2
+                listBtns.forEach(btn => btn.disabled = false)
             })
 
             closeUpdateModalBtn.addEventListener('click', () => {
                 h2.remove()
                 input.remove()
                 updateItemModal.classList.add('hide')
+                listBtns.forEach(btn => btn.disabled = false)
             })
         })
     })
@@ -256,11 +267,18 @@ searchInput.addEventListener("input", (e) => {
 // open add modal
 addItemBtn.addEventListener('click', () => {
     addItemModal.classList.remove('hide')
+    listBtns = document.querySelectorAll('.list-btn')
+
+    listBtns.forEach(btn => btn.disabled = true)
 })
 
 // close add modal
 closeModalBtn.addEventListener('click', () => {
     addItemModal.classList.add('hide')
+    addItemForm.reset()
+
+    // reset number in quantity
+    listBtns.forEach(btn => btn.disabled = false)
 })
 
 // add item from modal
@@ -286,7 +304,12 @@ addItemForm.addEventListener('submit', async (e) => {
     }
 
     console.log('Item successfully added foo!')
-    alert(`${quantity} ${item}(s) successfully added to ${tote}!`)
+
+    if (quantity === 1 || item.endsWith("s")) {
+        alert(`${quantity} ${item} successfully added to ${tote}!`)
+    } else {
+        alert(`${quantity} ${item}s successfully added to ${tote}!`)
+    }
 
     addItemForm.reset()
     addItemModal.classList.add('hide')
